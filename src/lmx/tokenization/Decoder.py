@@ -511,6 +511,7 @@ class Decoder:
         fermata_token = self._extract_suffix(tree, {"fermata"})
         arpeggiate_token = self._extract_suffix(tree, {"arpeggiate"})
         staccato_token = self._extract_suffix(tree, {"staccato"})
+        staccatissimo_token = self._extract_suffix(tree, {"staccatissimo"})
         accent_token = self._extract_suffix(tree, {"accent"})
         strong_accent_token = self._extract_suffix(tree, {"strong-accent"})
         tenuto_token = self._extract_suffix(tree, {"tenuto"})
@@ -532,7 +533,7 @@ class Decoder:
         is_chord = chord_token is not None
 
         has_articulations = any((t is not None) for t in [
-            staccato_token, accent_token, strong_accent_token, tenuto_token
+            staccato_token, staccatissimo_token, accent_token, strong_accent_token, tenuto_token
         ])
 
         has_ornaments = any((t is not None) for t in [
@@ -737,7 +738,11 @@ class Decoder:
         # <staccato>
         if staccato_token is not None:
             articulations_element.append(ET.Element("staccato"))
-        
+
+        # <staccatissimo>
+        if staccatissimo_token is not None:
+            articulations_element.append(ET.Element("staccatissimo"))
+
         # </articulation>
 
         # <ornaments>

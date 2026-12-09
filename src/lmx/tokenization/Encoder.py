@@ -298,6 +298,11 @@ class Encoder:
         if staccato_element is not None:
             self._emit("staccato")
 
+        # [staccatissimo]
+        staccatissimo_element = notations.find("articulations/staccatissimo")
+        if staccatissimo_element is not None:
+            self._emit("staccatissimo")
+
         # [accent]
         accent_element = notations.find("articulations/accent")
         if accent_element is not None:
